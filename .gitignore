@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Native builds
+ios/Pods/
+ios/build/
+android/build/
+android/app/build/
+
+# Environment
+.env
+.env.local
+
+# MacOS
+.DS_Store
+
+# TypeScript
+*.tsbuildinfo

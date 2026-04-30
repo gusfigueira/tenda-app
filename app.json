@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Tenta",
+    "slug": "tenta-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#DF2A23"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.tenta.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#DF2A23"
+      },
+      "package": "com.tenta.app"
+    },
+    "plugins": [
+      "expo-asset"
+    ]
+  }
+}
