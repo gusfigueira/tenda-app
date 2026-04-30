@@ -12,19 +12,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, palette } from '../tokens/colors';
 import { typeScale } from '../tokens/typography';
 import { space } from '../tokens/spacing';
+import TendaLogo from '../components/TendaLogo';
+import AppleIcon from '../components/AppleIcon';
 
-// ─── Assets ──────────────────────────────────────────────────────────────────
-// TODO: replace with local require() after adding assets to /assets folder
-const LOGO_URI =
-  'https://www.figma.com/api/mcp/asset/15c6db38-343e-41b0-b77d-cb83be5631dc';
-const APPLE_ICON_URI =
-  'https://www.figma.com/api/mcp/asset/9127c066-22ce-48a9-b2e6-ee16403765d8';
-const GOOGLE_ICON_VECTORS = [
-  'https://www.figma.com/api/mcp/asset/14fd417e-a0a7-40ee-8ceb-a195e302a388',
-  'https://www.figma.com/api/mcp/asset/9235cde2-bd8c-4c80-8108-57441cd520ce',
-  'https://www.figma.com/api/mcp/asset/1c9a1ca4-7527-42ee-952b-6d5adc63bfa2',
-  'https://www.figma.com/api/mcp/asset/88fcd5d5-e6c9-4e42-be01-c8ee907750a4',
-];
+const GOOGLE_ICON = require('../../assets/icon-google.png');
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -88,10 +79,10 @@ interface SocialButtonProps {
   onPress?: () => void;
   dark?: boolean;
   label: string;
-  iconUri: string;
+  icon: ReturnType<typeof require> | React.ReactNode;
 }
 
-function SocialButton({ onPress, dark, label, iconUri }: SocialButtonProps) {
+function SocialButton({ onPress, dark, label, icon }: SocialButtonProps) {
   const scale = useRef(new Animated.Value(1)).current;
 
   const handlePressIn = useCallback(() => {
@@ -122,11 +113,13 @@ function SocialButton({ onPress, dark, label, iconUri }: SocialButtonProps) {
         accessibilityLabel={label}
         style={[styles.socialButton, dark && styles.socialButtonDark]}
       >
-        <Image
-          source={{ uri: iconUri }}
-          style={styles.socialIcon}
-          resizeMode="contain"
-        />
+        {React.isValidElement(icon) ? icon : (
+          <Image
+            source={icon as ReturnType<typeof require>}
+            style={styles.socialIcon}
+            resizeMode="contain"
+          />
+        )}
       </Pressable>
     </Animated.View>
   );
@@ -147,12 +140,7 @@ export default function WelcomeScreen({
 
         {/* Top section: logo + headline */}
         <View style={styles.topSection}>
-          <Image
-            source={{ uri: LOGO_URI }}
-            style={styles.logo}
-            resizeMode="contain"
-            accessibilityLabel="Tenta"
-          />
+          <TendaLogo width={134} height={43} />
 
           <View style={styles.headlineContainer}>
             <Text style={styles.headlineRegular}>
@@ -191,12 +179,12 @@ export default function WelcomeScreen({
               <SocialButton
                 dark
                 label="Entrar com Apple"
-                iconUri={APPLE_ICON_URI}
+                icon={<AppleIcon size={22} color="white" />}
                 onPress={onAppleLogin}
               />
               <SocialButton
                 label="Entrar com Google"
-                iconUri={GOOGLE_ICON_VECTORS[0]}
+                icon={GOOGLE_ICON}
                 onPress={onGoogleLogin}
               />
             </View>
