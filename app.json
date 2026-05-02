@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Tenta",
-    "slug": "tenta-app",
+    "slug": "tenda-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,16 +11,29 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.tenta.app"
+      "bundleIdentifier": "com.tenta.app",
+      "runtimeVersion": "1.0.0"
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#DF2A23"
       },
-      "package": "com.tenta.app"
+      "package": "com.tenta.app",
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
     },
     "plugins": [
       "expo-asset"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "07eb9ed6-3e39-4b42-ab71-f98361f1851a"
+      }
+    },
+    "owner": "tenda-app",
+    "updates": {
+      "url": "https://u.expo.dev/07eb9ed6-3e39-4b42-ab71-f98361f1851a"
+    }
   }
 }

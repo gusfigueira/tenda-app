@@ -211,7 +211,7 @@ const styles = StyleSheet.create({
   topSection: {
     flex: 1,
     paddingHorizontal: space.screenHorizontalLg,
-    paddingTop: space.stackXl,
+    paddingTop: 60,
     justifyContent: 'flex-start',
   },
   bottomSection: {
@@ -228,7 +228,7 @@ const styles = StyleSheet.create({
 
   // Headline
   headlineContainer: {
-    marginTop: space.stackXl,
+    marginTop: 40,
   },
   headlineRegular: {
     fontSize: 56,
